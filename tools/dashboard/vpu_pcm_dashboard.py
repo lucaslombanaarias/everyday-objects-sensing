@@ -292,6 +292,9 @@ class DetailsForm(QtWidgets.QWidget):
         self.block_box = QtWidgets.QComboBox(editable=True)
         self.block_box.lineEdit().setPlaceholderText("noise-only trial to measure against")
         self.operator_edit = QtWidgets.QLineEdit()
+        self.sensor_edit = QtWidgets.QLineEdit(placeholderText="which VPU, e.g. vpu-a")
+        self.sensor_edit.setToolTip("The label on the VPU board. A transfer function compares "
+                                    "trials made with the same VPU only.")
         self._choices(self.type_box, [*EXCITATIONS, NOISE])
         self._choices(self.mount_box, MOUNTS)
         self.form = QtWidgets.QFormLayout(self)
@@ -300,7 +303,8 @@ class DetailsForm(QtWidgets.QWidget):
                          ("Excitation point", self.point_edit), ("Sensor radius", self.dist),
                          ("Drop height", self.height), ("Tip", self.tip_edit),
                          ("Floor", self.floor_edit), ("Mount", self.mount_box),
-                         ("Baseline noise", self.block_box), ("Operator", self.operator_edit)]:
+                         ("Baseline noise", self.block_box), ("Operator", self.operator_edit),
+                         ("Sensor", self.sensor_edit)]:
             self.form.addRow(QtWidgets.QLabel(label), w)
 
     @staticmethod
@@ -338,6 +342,7 @@ class DetailsForm(QtWidgets.QWidget):
             "sensor_mount.method": self.mount_box.currentData(),
             "baseline_noise_id": self.block_box.currentText().strip() or None,
             "operator": text(self.operator_edit),
+            "sensor_serial": text(self.sensor_edit),
         }
 
     def set_values(self, meta: dict):
@@ -352,6 +357,7 @@ class DetailsForm(QtWidgets.QWidget):
         self._pick(self.mount_box, get_field(meta, "sensor_mount.method"))
         self.block_box.setCurrentText(meta.get("baseline_noise_id") or "")
         self.operator_edit.setText(meta.get("operator") or "")
+        self.sensor_edit.setText(meta.get("sensor_serial") or "")
 
 
 def safe_id(text: str) -> str:

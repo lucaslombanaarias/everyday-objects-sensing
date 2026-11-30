@@ -41,7 +41,7 @@ python tools/dashboard/vpu_pcm_dashboard.py --port SIM
 
 Trial tab: write what you are recording in Notes, press Record, press Stop. Nothing else is needed, and Record never refuses. The notes stay for the next recording, so change them when it is different.
 
-Everything else is optional, under Details: Excitation (`drop_stand`, `ball_drop`, `single_step`, `double_step`, `walking`, `stomp`, `ice_drop`, `water_pour`, or noise only), Impacts made, Excitation point, Sensor radius (impact point to sensor center), Drop height, Tip, Floor, Mount (`tape`, `putty_wax`, `loose`, `preloaded`), Baseline noise, Operator, Firmware commit, ID prefix and Trial ID. Each starts as "not given", and what is left that way is saved as null. They can all be filled in or changed later in the Recordings tab.
+Everything else is optional, under Details: Excitation (`drop_stand`, `ball_drop`, `single_step`, `double_step`, `walking`, `stomp`, `ice_drop`, `water_pour`, or noise only), Impacts made, Excitation point, Sensor radius (impact point to sensor center), Drop height, Tip, Floor, Mount (`tape`, `putty_wax`, `loose`, `preloaded`), Baseline noise, Operator, Sensor (the label of the VPU used, saved as `sensor_serial`; a transfer function compares trials made with the same VPU only), Firmware commit, ID prefix and Trial ID. Each starts as "not given", and what is left that way is saved as null. They can all be filled in or changed later in the Recordings tab.
 
 The Trial ID fills itself in, numbered after the trials already saved that day: `trial_01` with nothing given, `<prefix>_1m_03` with a prefix and a radius, `<prefix>_noise_01` for noise only. You can type your own; spaces and other characters that cannot go in a file name become `_`.
 

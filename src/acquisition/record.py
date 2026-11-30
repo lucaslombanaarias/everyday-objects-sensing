@@ -328,7 +328,7 @@ def trash_trial(json_path: Path) -> str:
 
 EDITABLE = ("notes", "noise_only", "excitation.type", "impacts_made", "excitation_point_id",
             "distance_m", "excitation.drop_height_cm", "excitation.tip", "floor_material",
-            "sensor_mount.method", "baseline_noise_id", "operator")
+            "sensor_mount.method", "baseline_noise_id", "operator", "sensor_serial")
 """Sidecar fields that can be changed after recording (edit_trial); a dot is a nested
 field, e.g. excitation.type."""
 

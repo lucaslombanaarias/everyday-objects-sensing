@@ -92,6 +92,12 @@ def test_edit_changes_the_sidecar_and_the_mat_and_keeps_the_old_values(day):
         edit_trial(path, {"trial_id": "b"})
 
 
+def test_which_vpu_can_be_filled_in_after_recording(day):
+    path = day / "a_01.json"
+    assert edit_trial(path, {"sensor_serial": "vpu-a"}) == ["sensor_serial"]
+    assert json.loads(path.read_text(encoding="utf-8"))["sensor_serial"] == "vpu-a"
+
+
 def test_rename_moves_the_files_and_follows_the_trial(day):
     out = impacts.analysis_folder(day)
     impacts.write_outputs(impacts.analyze_folder(day), out)

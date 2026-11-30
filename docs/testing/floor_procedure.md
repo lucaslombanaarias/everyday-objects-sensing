@@ -174,6 +174,7 @@ The dashboard requires none of these: Notes are on the Trial tab and the rest ar
 | Mount | See section 6. It stays for the following trials. |
 | Baseline noise | Fills itself with the newest noise trial. Leave it. |
 | Operator | Who runs the laptop. |
+| Sensor | The label on the VPU board, for example `vpu-a`. The same VPU for the whole session. |
 | Notes | What has no field: walker, footwear, mass on top, object, cadence, anything unusual. Check it before each trial: notes carry over from the previous one. |
 | ID prefix | One per block, see below. Blank gives `trial`. |
 | Trial ID | Fills itself in. Do not type one. |
