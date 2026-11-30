@@ -84,7 +84,7 @@ python scripts/plot_floor_slides.py
 
 ## Recording data
 
-For floor tests (drops, stomps, steps and walking at set distances, on different floors and mounts), follow the [floor test procedure](docs/testing/floor_procedure.md).
+For floor tests (drops, stomps, steps and walking at set distances, on different floors and mounts), follow the [floor test procedure](docs/testing/floor_procedure.md). For the universal module's transfer function, follow the [transfer function procedure](docs/testing/transfer_function_procedure.md).
 
 Flash `firmware/vpu_pcm_stream` to the XIAO ESP32-C6 (see [its README](firmware/vpu_pcm_stream/README.md)), close the Arduino Serial Monitor and any dashboard, then record one trial per command from the repo root:
 
@@ -148,6 +148,31 @@ Magnitude response of the filter against the spec, with the sensor's datasheet r
 A synthetic 4.2 kHz tone decimated naively (top) folds to 300 Hz, inside the kept band; through the filter and `decimate()` (bottom) it is suppressed:
 
 ![Aliasing of a 4.2 kHz tone with and without the filter](docs/figures/aliasing_demo.png)
+
+## Enclosure transfer function
+
+What a sensor package (the universal module, the module inside an enclosure, or an older pocket enclosure) does to the signal, per third-octave band from 125 Hz to 8 kHz, against the bare sensor under the same drops: `scripts/transfer_function.py`, with the method in `everyday_sensing.transfer`. How to record a session for it, and how to name the trials, is in the [transfer function procedure](docs/testing/transfer_function_procedure.md).
+
+```
+python scripts/transfer_function.py data/controlled/raw/<date>
+```
+
+- **Window.** Each impact's spectrum comes from a window flat from 2 ms before the onset, decaying to exp(-3) at 50 ms: the response window of impact testing. It ends before the drop stand's first bounce (51 ms at the earliest, `drop_bounce.py`). `compare_conditions.py` uses a 100 ms Hann window starting 10 ms before the detection peak, which puts the onset at a weight of about 0.1.
+- **H.** Per radius, the mean band energy of the condition over the bare sensor's, each less its own noise (the same window over the quiet parts of its trials), in dB; then the mean over radii. Bands where either condition is under 10 dB above its noise are left out. 95% intervals by resampling the drops.
+- **Universal or not.** With a `module` block and `module-<enclosure>` blocks, each enclosure is also compared with the module alone. Where every enclosure is within 3 dB of the module (or the bare-against-bare null test's error, if larger), one transfer function stands for all of them.
+- **Correction.** `transfer.correction_fir` and `transfer.apply_correction` turn H into a linear-phase FIR that brings a recording through the package back to what the bare sensor would have recorded, with the boost capped at 12 dB.
+
+No session with the universal module has been recorded yet. On the earlier bare-against-enclosed sessions (an older pocket enclosure, not the module) it gives:
+
+| Session | Floor, excitation | H of the enclosure against bare |
+|---|---|---|
+| 2026-10-21 | wood, 4 in drops (9 against 10) | -11 to -13 dB at 125 to 160 Hz, -14 to -16 dB at 1 to 1.3 kHz, +4 to +10 dB from 2.5 kHz |
+| 2026-10-21 | carpet, 4 in drops (9 against 9) | +5 to +6 dB at 125 to 160 Hz, -10 dB at 630 Hz, +3 to +9 dB from 2.5 kHz with wide intervals |
+| 2026-10-18 | tile, stomps (55 against 60) | -11 to -18 dB up to 400 Hz, +12 to +16 dB at 1 to 1.6 kHz |
+
+On wood the walking trials give the same H as the drops within 0.9 dB (median over the bands from 500 Hz to 5 kHz, 2.0 dB at most), so the wood result is the enclosure and not the change in the drop stand's bounce between the two blocks that `drop_bounce.py` found. On carpet the walks and the drops differ by 10 to 21 dB from 500 Hz to 1.6 kHz, where the enclosed walks' intervals are up to 37 dB wide, so the carpet drops are not checked this way. With 3 drops per radius, one band's per-radius values spread over a median 7.4 dB on wood and 12.6 dB on carpet, so the procedure asks for 10 per radius. The three rows differ so much in shape that a pocket enclosure's transfer function is specific to its floor and setup, which is what the universal module is meant to fix. The tile row is stomps and a vase base enclosure; which enclosure was used on 2026-10-21 is not in its records.
+
+![Transfer function of the 2026-10-21 enclosure against the bare sensor, wood, 4 in drops](data/controlled/figures/2026-10-21/transfer_function_wood_drop4in.png)
 
 ## Trade show poster analysis (2026-11-17)
 
