@@ -27,10 +27,11 @@ For every floor and excitation it writes, per third-octave band from 125 Hz to 8
   enclosure (universal = yes); where it does not, use that enclosure's own transfer row.
 
 Which impacts: for one-drop trials (impacts_made 1) the strongest event, which is the drop;
-otherwise the events tagged true_impact if any are, else every event not at an edge or
-tagged walk_in_out, other_noise or unknown. Steps and stomps give a transfer function too,
-but they are not a repeatable excitation, so the drops are the measurement and the rest a
-check.
+otherwise the events tagged true_impact if any are; for drops (drop_stand or ball_drop) with
+N made, the N strongest events at least 0.6 s apart, which leaves out the bounces; else every
+event not at an edge or tagged walk_in_out, other_noise or unknown. Steps and stomps give a
+transfer function too, but they are not a repeatable excitation, so the drops are the
+measurement and the rest a check.
 
 Writes transfer_function.csv to the folder's analysis outputs and
 transfer_function_<floor>_<excitation>.png to figures/<date>/.
@@ -72,6 +73,11 @@ plt.rcParams.update({
 ID = re.compile(r"^(?P<floor>[a-z]+)_(?P<cond>[a-z0-9]+(?:-[a-z0-9]+)*)_(?P<kind>[a-z0-9]+?)"
                 r"(?:_(?P<radius>[0-9p]+)m|_(?P<noise>noise))?_(?P<n>\d+)$")
 EXCLUDED_TAGS = ("walk_in_out", "other_noise", "unknown")
+DROP_GAP_S = 0.6
+"""Drops in one recording are at least this far apart. A bounce or a second hit of a hand
+dropped object comes 0.25 to 0.45 s after its drop (2026-11-30), so of events closer than
+this only the strongest is a drop."""
+DROP_EXCITATIONS = ("drop_stand", "ball_drop")
 
 
 def parse_id(trial_id: str, meta: dict | None = None) -> dict | None:
@@ -103,6 +109,9 @@ def chosen_drops(meta: dict, result: dict, events: list[dict]) -> list[dict]:
               if (by_time.get(round(i["t_s"], 3)) or {}).get("annotation") == "true_impact"]
     if tagged:
         return tagged
+    made = meta.get("impacts_made")
+    if made and made > 1 and (meta.get("excitation") or {}).get("type") in DROP_EXCITATIONS:
+        return strongest_separated(found, made)
     keep = []
     for imp in found:
         e = by_time.get(round(imp["t_s"], 3))
@@ -110,6 +119,19 @@ def chosen_drops(meta: dict, result: dict, events: list[dict]) -> list[dict]:
             continue
         keep.append(imp)
     return keep
+
+
+def strongest_separated(found: list[dict], n: int) -> list[dict]:
+    """The n strongest impacts no two closer than DROP_GAP_S, in time order: several drops in
+    one recording, without their bounces (the edge flag does not matter here: the window
+    only needs 2 ms before an impact and 50 ms after it)."""
+    picked = []
+    for imp in sorted(found, key=lambda i: -i["levels_db"][impacts.DETECT]):
+        if all(abs(imp["t_s"] - p["t_s"]) >= DROP_GAP_S for p in picked):
+            picked.append(imp)
+        if len(picked) == n:
+            break
+    return sorted(picked, key=lambda i: i["t_s"])
 
 
 def collect(folder: Path):

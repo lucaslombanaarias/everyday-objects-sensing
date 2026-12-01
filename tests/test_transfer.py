@@ -248,3 +248,20 @@ def test_trial_names(trial_id, floor_material, expected):
         assert got is None
     else:
         assert (got["floor"], got["cond"], got["kind"], got["radius"]) == expected
+
+
+def test_several_drops_in_one_recording_leave_out_the_bounces():
+    def imp(t, db):
+        return {"t_s": t, "levels_db": {"det": db}}
+
+    old = SCRIPT.impacts.DETECT
+    SCRIPT.impacts.DETECT = "det"
+    try:
+        # 2026-11-30 wood_module_drop4in_3m_01: the second hit is louder than the drop
+        found = [imp(1.27, 25), imp(1.53, 27), imp(3.74, 26), imp(6.12, 29), imp(8.07, 25),
+                 imp(10.28, 27), imp(13.26, 17)]
+        meta = {"impacts_made": 5, "excitation": {"type": "ball_drop"}}
+        got = [i["t_s"] for i in SCRIPT.chosen_drops(meta, {"impacts": found}, [])]
+    finally:
+        SCRIPT.impacts.DETECT = old
+    assert got == [1.53, 3.74, 6.12, 8.07, 10.28]
