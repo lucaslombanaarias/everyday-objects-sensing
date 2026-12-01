@@ -162,7 +162,16 @@ python scripts/transfer_function.py data/controlled/raw/<date>
 - **Universal or not.** With a `module` block and `module-<enclosure>` blocks, each enclosure is also compared with the module alone. Where every enclosure is within 3 dB of the module (or the bare-against-bare null test's error, if larger), one transfer function stands for all of them.
 - **Correction.** `transfer.correction_fir` and `transfer.apply_correction` turn H into a linear-phase FIR that brings a recording through the package back to what the bare sensor would have recorded, with the boost capped at 12 dB.
 
-No session with the universal module has been recorded yet. On the earlier bare-against-enclosed sessions (an older pocket enclosure, not the module) it gives:
+**2026-11-30, the universal module** (`data/controlled/raw/2026-11-30`; module resting on the floor, bare sensor taped, a water bottle of about 1 kg dropped by hand from 4 in, 5 drops per recording at 1, 2 and 3 m, 15 drops per condition; no bare-2 block, so the tolerance is the 3 dB default):
+
+| Floor | Module against bare | Vase against module | Plant base against module | One transfer function for both? |
+|---|---|---|---|---|
+| Wood | within 3 dB up to 630 Hz; +15 to +19 dB at 1.6 to 2 kHz; -12 dB at 4 kHz | +15 dB at 200 to 250 Hz; -9 to -16 dB from 800 Hz | within 3 dB at 160 Hz and 250 to 400 Hz; -10 to -15 dB from 800 Hz | no band |
+| Carpet | within 3 dB up to 315 Hz; -4 to -12 dB from 400 Hz to 3 kHz | +16 to +19 dB from 125 to 500 Hz; -7 to -12 dB from 2 kHz | +5 to +10 dB from 125 to 630 Hz; within 3 dB from 2 kHz | 1 kHz only |
+
+So one transfer function does not stand for both enclosures: each enclosure adds its own filter on top of the module, and the per-enclosure, per-floor transfer functions (`transfer` rows in `analysis/2026-11-30/transfer_function.csv`) are what to correct with. The vase's boost at 200 to 250 Hz appears on both floors (+15 dB on wood, +18 to +19 dB on carpet, against the module), so it belongs to the vase, not the floor. One band's per-radius values spread over a median 5 to 10 dB. Figures: `figures/2026-11-30/transfer_function_<floor>_drop4in.png`.
+
+On the earlier bare-against-enclosed sessions (an older pocket enclosure, not the module) it gives:
 
 | Session | Floor, excitation | H of the enclosure against bare |
 |---|---|---|
