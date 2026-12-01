@@ -1,0 +1,116 @@
+{
+  "trial_id": "wood_module_drop4in_1m_01",
+  "analyzed_at": "2026-11-30T18:45:01-06:00",
+  "detection": {
+    "version": "det-v1",
+    "highpass_hz": 100.0,
+    "filter_order": 4,
+    "filter": "Butterworth high-pass, causal, started settled at the first sample",
+    "window_s": 0.005,
+    "rate_hz": 1000.0,
+    "threshold_db": 14.0,
+    "min_gap_s": 0.25,
+    "baseline_skip_s": 1.0,
+    "quiet_window_s": 2.0,
+    "criterion": "det-v1: local maxima of the RMS over a 5 ms detection window of the signal high-passed at 100 Hz (4th-order Butterworth high-pass, causal, started settled at the first sample), evaluated 1000 times per second, at least 14 dB above the noise baseline; of peaks closer than 0.25 s only the highest is kept. Baseline: median detection level of the latest noise-only trial at or before the trial (any noise-only trial if none precedes it), skipping its first 1 s; else the quietest 2 s of the trial."
+  },
+  "excitation": "ball_drop",
+  "excitation_point_id": null,
+  "distance_m": 1.0,
+  "mount": "loose",
+  "impacts_made": 5,
+  "impacts_found": 9,
+  "difference": 4,
+  "edge_events": 0,
+  "true_impact": 0,
+  "walk_in_out": 0,
+  "other_noise": 0,
+  "unknown": 0,
+  "unreviewed": 9,
+  "baseline_used": "wood_module_drop4in_noise_01",
+  "baseline_recorded": "wood_module_drop4in_noise_01",
+  "baseline_mismatch": false,
+  "duration_s": 15.101333333333333,
+  "false_alarms_per_min": null,
+  "baseline_counts": {
+    "above 100 Hz (5 ms)": 7.7497688289137345,
+    "100-500 Hz": 8.04474640849309,
+    "500-2000 Hz": 1.0191592455147913,
+    "2-8 kHz": 0.5938671903720466
+  },
+  "edge_s": 1.0,
+  "events": [
+    {
+      "event": 1,
+      "t_s": 1.218,
+      "timestamp": "2026-11-30T17:57:48.546-06:00",
+      "peak_db": 26.36,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 2,
+      "t_s": 1.497,
+      "timestamp": "2026-11-30T17:57:48.825-06:00",
+      "peak_db": 25.03,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 3,
+      "t_s": 4.078,
+      "timestamp": "2026-11-30T17:57:51.406-06:00",
+      "peak_db": 27.63,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 4,
+      "t_s": 4.344,
+      "timestamp": "2026-11-30T17:57:51.672-06:00",
+      "peak_db": 23.58,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 5,
+      "t_s": 7.01,
+      "timestamp": "2026-11-30T17:57:54.338-06:00",
+      "peak_db": 29.05,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 6,
+      "t_s": 9.388,
+      "timestamp": "2026-11-30T17:57:56.716-06:00",
+      "peak_db": 27.75,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 7,
+      "t_s": 9.648,
+      "timestamp": "2026-11-30T17:57:56.976-06:00",
+      "peak_db": 18.73,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 8,
+      "t_s": 12.267,
+      "timestamp": "2026-11-30T17:57:59.595-06:00",
+      "peak_db": 30.95,
+      "flag": "",
+      "annotation": "unreviewed"
+    },
+    {
+      "event": 9,
+      "t_s": 13.256,
+      "timestamp": "2026-11-30T17:58:00.584-06:00",
+      "peak_db": 17.04,
+      "flag": "",
+      "annotation": "unreviewed"
+    }
+  ]
+}

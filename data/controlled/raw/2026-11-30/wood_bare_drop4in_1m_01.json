@@ -1,0 +1,60 @@
+{
+  "meta_version": 2,
+  "trial_id": "wood_bare_drop4in_1m_01",
+  "date": "2026-11-30",
+  "start_time": "2026-11-30T18:27:31.514-06:00",
+  "noise_only": false,
+  "operator": null,
+  "floor_material": "wood",
+  "floor_location": null,
+  "distance_m": 1.0,
+  "excitation": {
+    "type": "ball_drop",
+    "mass_g": null,
+    "drop_height_cm": 10.2,
+    "tip": "water bottle"
+  },
+  "excitation_point_id": null,
+  "impacts_made": 5,
+  "sensor_mount": {
+    "method": "tape",
+    "preload": null
+  },
+  "baseline_noise_id": "wood_module_drop4in_noise_01",
+  "sensor_serial": null,
+  "ambient_conditions": null,
+  "notes": "Water bottle (about 1 kg) dropped by hand from 4 in (10.2 cm), at 1 m, wood, bare sensor taped to the floor, 5 drops in one recording; in the later trials the bottle was caught after the impact to stop a second hit.",
+  "fw_commit": "79444c2",
+  "repo_commit": "4e196dc657c109518d64132d739e635299235c1b",
+  "repo_dirty": false,
+  "fw_source_commit": "79444c2eaed21e4b85dc5679db032de83f39696f",
+  "fs_hz": 48000.0,
+  "port": "COM5",
+  "requested_duration_s": 7.11,
+  "checks": {
+    "frames": 2672,
+    "samples": 342016,
+    "crc_errors": 0,
+    "skipped_bytes_after_first_frame": 0,
+    "counter_gaps": 0,
+    "missing_samples": 0,
+    "out_of_order_frames": 0,
+    "device_overflow_events": 0,
+    "clipped_samples": 0,
+    "nominal_fs_hz": 48000.0,
+    "measured_fs_hz": 48385.183955634835,
+    "fs_within_tolerance": true,
+    "ok": true
+  },
+  "files": {
+    "csv": "wood_bare_drop4in_1m_01.csv",
+    "mat": "wood_bare_drop4in_1m_01.mat"
+  },
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pyserial": "3.5"
+  },
+  "edit_note": "2026-11-30: renamed from trial_20 to wood_bare_drop4in_1m_01 and fields filled from the operator's notes; no bare noise recording on wood; baseline set to the wood module noise; original notes: 'Experiment type:\\t\\tWeighted Drops: Water Bottle at 4in. Kinda 1kg ish.\\nFloor Type:\\t\\t\\twood\\nEnclosure (bare, UE, UE+enclosure): \\tbare, vpu taped to floor\\nDrops \\t\\t\\t5 drops\\nDistance:\\t\\t\\t1 m'; 2026-11-30: operator confirmed: same VPU all session; same sensor spot and drop points per floor; bottle dropped by hand (excitation drop_stand to ball_drop); module resting with no tape (mount loose); the vase is the honeycomb vase"
+}
