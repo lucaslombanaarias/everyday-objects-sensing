@@ -1,6 +1,6 @@
 # Enclosure transfer function: test procedure
 
-How to record a session that gives the universal module's transfer function, and checks whether one transfer function stands for every enclosure the module screws into. The analysis is `scripts/transfer_function.py`; the method is in the docstring of `src/everyday_sensing/transfer.py`.
+How to record a session that gives the universal module's transfer function, and checks whether one transfer function stands for every enclosure the module fits into. The analysis is `scripts/transfer_function.py`; the method is in the docstring of `src/everyday_sensing/transfer.py`.
 
 ## What is measured
 
@@ -10,7 +10,7 @@ The same drops, recorded with the same VPU on the same floor spot, once per cond
 |---|---|
 | `bare` | The sensor alone, mounted as on 2026-10-21 (weight on top, mount `preloaded`). The reference. |
 | `module` | The universal module alone. |
-| `module-<enclosure>` | The module screwed into that enclosure: `module-vase`, `module-plant`, `module-tray`, `module-base`, ... One condition per enclosure. |
+| `module-<enclosure>` | The module (sensor screwed into it) set snugly into that enclosure: `module-vase`, `module-plant`, `module-tray`, `module-base`, ... One condition per enclosure. |
 | `bare-2` | The bare sensor again, recorded last. The null test: bare against bare should be 0 dB, and how far it is from 0 is the measurement's own error. |
 
 The analysis gives, per third-octave band from 125 Hz to 8 kHz:

@@ -11,7 +11,7 @@ case letters and digits, words joined by hyphens:
 
 - bare (the reference): the sensor alone on the floor;
 - module: the universal module alone; module-<enclosure> (module-vase, module-plant, ...):
-  the module screwed into that enclosure;
+  the module set snugly into that enclosure;
 - bare-2: a second bare block, recorded last, as the null test;
 - enclosed: an older pocket enclosure, as on 2026-10-18 and 2026-10-21.
 
