@@ -16,7 +16,7 @@ class CatalogTests(unittest.TestCase):
             server.DB=Path(tmp)/'data'/'catalog.sqlite3'
             server.FILES=Path(tmp)/'uploads'
             server.TOKEN='test-token-for-local-integration-only'
-            server.AI_KEY=''
+
             server.init()
             http=ThreadingHTTPServer(('127.0.0.1',0),server.Handler)
             thread=threading.Thread(target=http.serve_forever,daemon=True)
@@ -36,15 +36,15 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(request('/admin.html')[0],200)
                 self.assertEqual(request('/api/admin/designs')[0],401)
                 d={k:'' for k in server.FIELDS}
-                d.update(id='bed-clip',title='Bed clip',context='Bed',design_class='Hidden',rooms=['Bedroom'],status='draft')
+                d.update(id='floor-test',title='Floor test',context='Floor',design_class='Hidden',rooms=['Living room'],status='draft')
                 self.assertEqual(request('/api/admin/designs','POST',d)[0],401)
                 self.assertEqual(request('/api/admin/designs','POST',d,True)[0],200)
                 self.assertEqual(json.loads(request('/api/designs')[1])['designs'],[])
                 d['status']='active'
                 self.assertEqual(request('/api/admin/designs','POST',d,True)[0],200)
-                self.assertEqual(json.loads(request('/api/designs')[1])['designs'][0]['id'],'bed-clip')
+                self.assertEqual(json.loads(request('/api/designs')[1])['designs'][0]['id'],'floor-test')
                 server.init()
-                self.assertEqual(json.loads(request('/api/designs')[1])['designs'][0]['title'],'Bed clip')
+                self.assertEqual(json.loads(request('/api/designs')[1])['designs'][0]['title'],'Floor test')
                 self.assertEqual(request('/api/admin/designs','POST',[],True)[0],400)
                 bad=dict(d,model_file_url='javascript:alert(1)')
                 self.assertEqual(request('/api/admin/designs','POST',bad,True)[0],400)
@@ -55,9 +55,9 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(request('/api/admin/upload','POST',{'extension':'html','base64':'YQ=='},True)[0],400)
                 self.assertEqual(request('/uploads/../server.py')[0],404)
                 self.assertEqual(request('/data/catalog.sqlite3')[0],404)
-                self.assertEqual(request('/api/ai/chat','POST',{'message':'help'})[0],503)
+                self.assertEqual(request('/api/ai/chat','POST',{'message':'help'})[0],404)
                 self.assertEqual(request('/unknown','DELETE',admin=True)[0],404)
-                self.assertEqual(request('/api/admin/designs/bed-clip','DELETE',admin=True)[0],200)
+                self.assertEqual(request('/api/admin/designs/floor-test','DELETE',admin=True)[0],200)
                 self.assertEqual(json.loads(request('/api/designs')[1])['designs'],[])
             finally:
                 http.shutdown()
@@ -66,3 +66,5 @@ class CatalogTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
