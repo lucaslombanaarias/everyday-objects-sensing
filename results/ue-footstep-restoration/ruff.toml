@@ -1,0 +1,8 @@
+extend = "../../pyproject.toml"
+
+[lint]
+# Scope legacy formatting and import exceptions to the recovered analysis scripts.
+extend-ignore = ["B023", "B905", "E402", "E501", "E731", "I001"]
+
+[lint.extend-per-file-ignores]
+"archive/module-response/estimate_ue_response.py" = ["F401"]

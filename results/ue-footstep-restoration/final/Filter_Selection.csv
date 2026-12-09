@@ -1,0 +1,25 @@
+floor,mount,held_out_m,training_m,selected
+wood,module,deployment,"1,2,3",Half inverse
+wood,module,1,"2,3",Half inverse
+wood,module,2,"1,3",Full inverse
+wood,module,3,"1,2",Half inverse
+wood,module-vase,deployment,"1,2,3",Low-pass
+wood,module-vase,1,"2,3",Low-pass
+wood,module-vase,2,"1,3",Low-pass
+wood,module-vase,3,"1,2",Low-pass
+wood,module-plant,deployment,"1,2,3",Low-pass
+wood,module-plant,1,"2,3",Low-pass
+wood,module-plant,2,"1,3",Low-pass
+wood,module-plant,3,"1,2",Half inverse
+carpet,module,deployment,"1,2,3",Low-pass
+carpet,module,1,"2,3",Low-pass
+carpet,module,2,"1,3",Low-pass
+carpet,module,3,"1,2",Low-pass
+carpet,module-vase,deployment,"1,2,3",Full inverse
+carpet,module-vase,1,"2,3",Full inverse
+carpet,module-vase,2,"1,3",Full inverse
+carpet,module-vase,3,"1,2",Half inverse
+carpet,module-plant,deployment,"1,2,3",Full inverse
+carpet,module-plant,1,"2,3",Low-pass
+carpet,module-plant,2,"1,3",Low-pass
+carpet,module-plant,3,"1,2",Full inverse
