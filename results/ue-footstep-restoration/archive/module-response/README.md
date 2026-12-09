@@ -1,6 +1,6 @@
 # Universal enclosure response — November 30, 2026
 
-Compare the universal enclosure (UE) alone with the taped bare sensor. The operator confirmed one VPU, one sensor spot per floor, and matching drop points. The water bottle was dropped by hand from 4 inches. Each floor has one recording per condition at each of 1, 2, and 3 m, with five selected primary impacts per recording.
+Compare the universal enclosure (UE) alone with the taped bare sensor. The operator confirmed one VPU, one sensor spot per floor, and matching drop points. The mass of about 1 kg was dropped by hand from 4 inches. Each floor has one recording per condition at each of 1, 2, and 3 m, with five selected primary impacts per recording.
 
 ## Estimate
 

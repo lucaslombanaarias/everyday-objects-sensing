@@ -162,7 +162,7 @@ python scripts/transfer_function.py data/controlled/raw/<date>
 - **Universal or not.** With a `module` block and `module-<enclosure>` blocks, each enclosure is also compared with the module alone. Where every enclosure is within 3 dB of the module (or the bare-against-bare null test's error, if larger), one transfer function stands for all of them.
 - **Correction.** `transfer.correction_fir` and `transfer.apply_correction` turn H into a linear-phase FIR that brings a recording through the package back to what the bare sensor would have recorded, with the boost capped at 12 dB.
 
-**2026-11-30, the universal module** (`data/controlled/raw/2026-11-30`; module resting on the floor, bare sensor taped, a water bottle of about 1 kg dropped by hand from 4 in, 5 drops per recording at 1, 2 and 3 m, 15 drops per condition; no bare-2 block, so the tolerance is the 3 dB default):
+**2026-11-30, the universal module** (`data/controlled/raw/2026-11-30`; module resting on the floor, bare sensor taped, a mass of about 1 kg dropped by hand from 4 in, 5 drops per recording at 1, 2 and 3 m, 15 drops per condition; no bare-2 block, so the tolerance is the 3 dB default):
 
 | Floor | Module against bare | Vase against module | Plant base against module | One transfer function for both? |
 |---|---|---|---|---|

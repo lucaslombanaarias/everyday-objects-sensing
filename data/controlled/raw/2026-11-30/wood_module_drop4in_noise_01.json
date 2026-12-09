@@ -56,5 +56,5 @@
     "scipy": "1.18.1",
     "pyserial": "3.5"
   },
-  "edit_note": "2026-11-30: renamed from trial_noise_01 to wood_module_drop4in_noise_01 and fields filled from the operator's notes; floor and package not in the notes; taken as wood, module alone, from the order of recording; original notes: 'noise baseline'; 2026-11-30: operator confirmed: same VPU all session; same sensor spot and drop points per floor; bottle dropped by hand (excitation drop_stand to ball_drop); module resting with no tape (mount loose); the vase is the honeycomb vase"
+  "edit_note": "2026-11-30: renamed from trial_noise_01 to wood_module_drop4in_noise_01 and fields filled from the operator's notes; floor and package not in the notes; taken as wood, module alone, from the order of recording; original notes (excitation wording edited 2026-12-09): 'noise baseline'; 2026-11-30: operator confirmed: same VPU all session; same sensor spot and drop points per floor; mass dropped by hand (excitation drop_stand to ball_drop); module resting with no tape (mount loose); the vase is the honeycomb vase; 2026-12-09: the dropped object is described as a mass of about 1 kg throughout, at the operator's request"
 }
