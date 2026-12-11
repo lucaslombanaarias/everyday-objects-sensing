@@ -19,6 +19,7 @@ Files are named `YYYY-MM-DD_<deliverable>_<version>`: `submitted` is what was tu
 
 | File | What it is |
 |---|---|
+| [2026-10-20_mid-semester-status-flowchart_submitted.pdf](02_mid-semester-status/2026-10-20_mid-semester-status-flowchart_submitted.pdf) | Topic sentence flowchart as submitted |
 | [2026-10-26_mid-semester-status-report_submitted.pdf](02_mid-semester-status/2026-10-26_mid-semester-status-report_submitted.pdf) | Status report as submitted |
 | [2026-11-09_mid-semester-status-report_revised.pdf](02_mid-semester-status/2026-11-09_mid-semester-status-report_revised.pdf) | Revised status report |
 | [feedback/2026-10-25_mid-semester-status-flowchart_gerrard-markup.pdf](02_mid-semester-status/feedback/2026-10-25_mid-semester-status-flowchart_gerrard-markup.pdf) | Nicole Gerrard's markup of the topic sentence flowchart |
