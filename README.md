@@ -183,6 +183,10 @@ On wood the walking trials give the same H as the drops within 0.9 dB (median ov
 
 ![Transfer function of the 2026-10-21 enclosure against the bare sensor, wood, 4 in drops](data/controlled/figures/2026-10-21/transfer_function_wood_drop4in.png)
 
+## Course reports and presentations
+
+The ME 470 reports (proposal, mid-semester status, final), the instructors' feedback on them, and the three graded presentations are in [docs/reports](docs/reports/README.md) and [docs/presentations](docs/presentations/).
+
 ## Trade show poster analysis (2026-11-17)
 
 The poster as printed is [docs/poster/ME470_Trade_Show_Poster.pptx](docs/poster/ME470_Trade_Show_Poster.pptx) (32 x 40 in).
