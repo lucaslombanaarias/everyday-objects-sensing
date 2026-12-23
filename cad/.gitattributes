@@ -1,0 +1,4 @@
+# Regular git files, not LFS, so repo zips hold the real CAD files.
+*.f3d -filter -diff -merge -text
+*.f3z -filter -diff -merge -text
+*.step -filter -diff -merge -text
