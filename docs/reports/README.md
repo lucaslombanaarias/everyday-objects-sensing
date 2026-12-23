@@ -32,7 +32,12 @@ Files are named `YYYY-MM-DD_<deliverable>_<version>`: `submitted` is what was tu
 | File | What it is |
 |---|---|
 | [2026-11-30_final-report-flowchart_submitted.pdf](03_final/2026-11-30_final-report-flowchart_submitted.pdf) | Final report flowchart as submitted on Canvas |
+| [2026-12-11_final-report_submitted.pdf](03_final/2026-12-11_final-report_submitted.pdf) | Final report as submitted on Canvas |
+| [2026-12-14_final-report-writing-delegation_submitted.pdf](03_final/2026-12-14_final-report-writing-delegation_submitted.pdf) | Primary and contributing authors of each section |
 | [feedback/2026-12-01_final-report-flowchart_gerrard-markup.pdf](03_final/feedback/2026-12-01_final-report-flowchart_gerrard-markup.pdf) | Nicole Gerrard's markup of the flowchart |
+| [feedback/2026-12-14_final-report_gerrard-markup.pdf](03_final/feedback/2026-12-14_final-report_gerrard-markup.pdf) | Nicole Gerrard's markup of the report |
+| [feedback/2026-12-14_final-report_gerrard-scores.png](03_final/feedback/2026-12-14_final-report_gerrard-scores.png) | Nicole Gerrard's scores |
+| [feedback/2026-12-14_final-report_vakakis-markup.pdf](03_final/feedback/2026-12-14_final-report_vakakis-markup.pdf) | Prof. Vakakis's comments |
 
 ## Presentations
 
@@ -41,3 +46,12 @@ Files are named `YYYY-MM-DD_<deliverable>_<version>`: `submitted` is what was tu
 | [2026-09-22_proposal-presentation.pdf](../presentations/2026-09-22_proposal-presentation.pdf) | Proposal presentation |
 | [2026-10-27_mid-semester-status-presentation.pdf](../presentations/2026-10-27_mid-semester-status-presentation.pdf) | Mid-semester status presentation |
 | [2026-12-08_final-presentation.pdf](../presentations/2026-12-08_final-presentation.pdf) | Final presentation |
+
+## Weekly progress
+
+| File | What it is |
+|---|---|
+| [2026-09-30_weekly-progress.pdf](../weekly-progress/2026-09-30_weekly-progress.pdf) | Slides for the 2026-09-30 faculty adviser meeting |
+| [2026-10-08_weekly-progress.pdf](../weekly-progress/2026-10-08_weekly-progress.pdf) | Slides for the 2026-10-08 faculty adviser meeting |
+| [2026-10-15_weekly-progress.pdf](../weekly-progress/2026-10-15_weekly-progress.pdf) | Slides for the 2026-10-15 faculty adviser meeting |
+| [2026-11-05_weekly-progress.pdf](../weekly-progress/2026-11-05_weekly-progress.pdf) | Slides for the 2026-11-05 faculty adviser meeting, without the interview transcript slide |

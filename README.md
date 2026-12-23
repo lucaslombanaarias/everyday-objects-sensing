@@ -185,7 +185,7 @@ On wood the walking trials give the same H as the drops within 0.9 dB (median ov
 
 ## Course reports and presentations
 
-The ME 470 reports (proposal, mid-semester status, final), the instructors' feedback on them, and the three graded presentations are in [docs/reports](docs/reports/README.md) and [docs/presentations](docs/presentations/).
+The ME 470 reports (proposal, mid-semester status, final), the instructors' feedback on them, the three graded presentations, and the weekly progress slides are in [docs/reports](docs/reports/README.md), [docs/presentations](docs/presentations/), and [docs/weekly-progress](docs/weekly-progress/).
 
 ## Trade show poster analysis (2026-11-17)
 
