@@ -226,6 +226,7 @@ data/raw/
 recordings/
 *.png
 !docs/figures/*.png
+!docs/reports/**/*.png
 !results/**/*.png
 !data/footsteps/**/*.png
 !data/controlled/**/*.png
