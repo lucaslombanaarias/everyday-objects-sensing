@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dependency-free local development server. Not a production authentication system."""
-import base64, json, os, re, sqlite3, secrets, threading, time, urllib.request, urllib.error
+import base64, json, os, re, sqlite3, secrets, threading
 from contextlib import contextmanager
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
