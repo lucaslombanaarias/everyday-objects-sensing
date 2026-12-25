@@ -4,3 +4,4 @@
 *.stp filter=lfs diff=lfs merge=lfs -text
 *.stl filter=lfs diff=lfs merge=lfs -text
 *.bat text eol=crlf
+prototype/ai-design-catalog/** linguist-vendored
